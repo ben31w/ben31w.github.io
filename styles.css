@@ -192,6 +192,34 @@ h1 {
   flex: 0 0 auto;
   border-radius: 8px;
 }
+/* hidden by default */
+.mobile-nav {
+  display: none;
+}
+.mobile-nav summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--nav-link-bg);
+  font-weight: 600;
+  list-style-position: inside;
+}
+.mobile-nav summary:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+.mobile-nav-links a {
+  flex: 0 0 auto;
+  border-radius: 8px;
+}
 .theme-toggle {
   cursor: pointer;
   font: inherit;
@@ -292,20 +320,28 @@ ul li {
     text-align: center;
   }
   .outline-layout {
-    width: calc(100% - 168px);
-    margin-left: 156px;
+    width: calc(100% - 24px);
+    margin-left: 12px;
     margin-right: 12px;
   }
   .outline {
-    top: 12px;
-    bottom: 12px;
-    left: 8px;
-    width: 136px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    margin: 0 0 6px;
     padding: 8px;
+    overflow: visible;
   }
-  .outline a {
-    flex: 0 0 auto;
-    padding: 9px 10px;
+  .outline > a {
+    display: none;
+  }
+  /* visible on phonesa and narrow browsers */
+  .mobile-nav {
+    display: block;
+  }
+  .mobile-nav-links a {
+    padding: 10px 12px;
     text-align: left;
   }
 }
