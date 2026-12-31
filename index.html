@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome - Ben's Blog</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="img/emblem.png" type="image/x-icon">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="hero-top">
+          <div>
+            <h1>Welcome to Ben's Blog</h1>
+            <p>Not much yet, but enjoy!</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- <nav class="page-nav" aria-label="Sections">
+      <a href="#resume">Resume</a>
+      <a href="#travel">Travel</a>
+      <a href="#food">Food</a>
+    </nav> -->
+
+    <main>
+      <section id="resume" class="section-card">
+        <h2>Resume</h2>
+        <nav class="page-nav" aria-label="Resume links">
+          <a href="https://www.linkedin.com/in/ben31w/">LinkedIn</a>
+          <a href="https://github.com/ben31w">GitHub</a>
+        </nav>
+      </section>
+
+      <section id="travel" class="section-card">
+        <h2>Travel</h2>
+         <nav class="page-nav" aria-label="Travel links">
+          <a href="travel/bangkok.html">Bangkok</a>
+          <a href="travel/wa.html">Western Australia</a>
+          <a href="travel/spain.html">Spain</a>
+        </nav>
+      </section>
+
+      <section id="food" class="section-card">
+        <h2>Food</h2>
+        <p>coming soon, hopefully!</p>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Load theme on startup. 
+    // Also add listener to theme toggle button TODO not working
+    const themeToggle = document.querySelector('[data-js="theme-toggle"]');  // theme toggle button
+    const root = document.documentElement;
+    const storedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const currentTheme = storedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+    const applyTheme = (theme) => {
+      root.dataset.theme = theme;
+      if (themeToggle) {
+        themeToggle.textContent = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+      localStorage.setItem('theme', theme);
+    };
+
+    applyTheme(currentTheme);
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+    }
+  </script>
+</body>
+</html>
