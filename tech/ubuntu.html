@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ubuntu - Ben's Blog</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../img/emblem.png" type="image/x-icon">
+</head>
+<body>
+  <div class="page-shell outline-layout">
+    <nav class="page-nav outline" aria-label="Sections">
+      <a href="../index.html">Ben's Blog</a>
+      <a href="#ubuntu">Ubuntu</a>
+      <a href="#packages">Packages</a>
+      <details class="mobile-nav">
+        <summary>Navigation</summary>
+        <div class="mobile-nav-links">
+          <a href="../index.html">Ben's Blog</a>
+          <a href="#ubuntu">Ubuntu</a>
+          <a href="#packages">Packages</a>
+        </div>
+      </details>
+    </nav>
+
+    <main>
+      <section id="ubuntu" class="section-card">
+        <h2>Ubuntu</h2>
+        <p>
+          <strong>Heads up</strong>:
+          This article is not intended to be a comprehensive Ubuntu guide. It's more of a journal of my experiences
+          and lessons learned using Ubuntu.
+        </p>
+        <p>
+          Ubuntu is the most popular Linux distribution. It's a Debian-based distro. Source:
+          <a href="https://www.reddit.com/r/linux/comments/hzgzmx/linux_distributions_timeline_but_reduced_to_the/">
+            Reddit
+          </a>
+        </p>
+        <img src="../img/tech/linux_distro_timeline.png">
+
+        <p>
+          I bought an Ubuntu laptop prior to college because I thought all SWEs used Linux. In hindsight, I
+          could have simply bought a Windows laptop and installed Ubuntu on my own, as a VM, USB boot, etc.
+          That would have been the more economical option. 
+        </p>
+        <p>
+          Also, Linux has a ~sharp learning curve when you're not a SWE yet and you've been using Windows
+          your whole life.
+          Linux teaches you how to do everything yourself, be patient, and learn.
+          When you're a young computer science student, you don't have appreciation for this.
+          You're more concerned with other information and distractions around you than learning Linux commands.
+          Although I love my Ubuntu laptop now, I wouldn't recommend it for incoming college students.
+          I also wouldn't recommend computer science for incoming college students, but that's a separate
+          conversation...
+        </p>
+      </section>
+
+      <section id="packages" class="section-card">
+        <h2>Package Managers</h2>
+
+        <ul>
+          <li>
+            <code>apt</code>: Advanced Packaging Tool, the default package manager on Debian-based distros.
+            <ul>
+              <li><code>apt list --installed</code></li>
+              <li><code>sudo apt update && sudo apt upgrade</code></li>
+              <li><code>sudo apt install [PACKAGE]</code></li>
+              <li><code>sudo apt purge [PACKAGE]</code></li>
+            </ul>
+          </li>
+
+          <li>
+            <code>snap</code>: Linux distro-agnostic package manager. Basic. Comes with Ubuntu.
+            <ul>
+              <li><code>sudo snap refresh</code></li>
+              <li><code>sudo snap install [PACKAGE]</code></li>
+              <li><code>sudo snap remove [PACKAGE]</code></li>
+            </ul>
+          </li>
+
+          <li>
+            <code>flatpak</code>: Linux-agnostic package manager. More advanced. Must be installed from
+            <code>apt</code>. <a href="https://itsfoss.com/flatpak-ubuntu/">Info</a>
+          </li>
+
+          <li>
+            <code>*.AppImage</code>: Linux-agnostic file extension. Executables. Tries to be like Windows.
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script>
+    // Load theme on startup. 
+    // Also add listener to theme toggle button TODO not working
+    const themeToggle = document.querySelector('[data-js="theme-toggle"]');  // theme toggle button
+    const root = document.documentElement;
+    const storedTheme = localStorage.getItem('theme');
+    const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const currentTheme = storedTheme || (systemPrefersDark ? 'dark' : 'light');
+
+    const applyTheme = (theme) => {
+      root.dataset.theme = theme;
+      if (themeToggle) {
+        themeToggle.textContent = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      }
+      localStorage.setItem('theme', theme);
+    };
+
+    applyTheme(currentTheme);
+
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+      });
+    }
+  </script>
+</body>
+</html>
