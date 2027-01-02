@@ -29,8 +29,10 @@
           <a href="#morning">Morning</a>
           <a href="#parameters">Parameters</a>
           <a href="#sources">Sources</a>
+          <button class="recipe-download" type="button">Download recipe (.odt)</button>
         </div>
       </details>
+      <button class="recipe-download desktop-recipe-download" type="button">Download recipe (.odt)</button>
     </nav>
 
     <main>
@@ -104,7 +106,7 @@
           Some excellent choices, in order of ascending caloric density:</p>
         <ol>
           <li>Watermelon</li>
-          <li>Canteloupe</li>
+          <li>Cantaloupe</li>
           <li>Cherry berry mix (most convenient)</li>
           <li>Other berry mixes</li>
           <li>Apple</li>
@@ -155,6 +157,47 @@
     </main>
   </div>
   <script>
+    // Build a small, plain ODT file from the recipe content.
+    const downloadRecipe = () => {
+      const escapeXml = (value) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const content = [...document.querySelectorAll('main h2, main h3, main p, main li')].map((element) => {
+        const text = element.textContent.trim();
+        if (!text) return '';
+        const tag = element.matches('h2, h3') ? 'text:h' : 'text:p';
+        const attrs = element.matches('h2') ? ' text:outline-level="1"' : element.matches('h3') ? ' text:outline-level="2"' : '';
+        const prefix = element.matches('li') ? '• ' : '';
+        return `<${tag}${attrs}>${escapeXml(prefix + text)}</${tag}>`;
+      }).filter(Boolean).join('');
+      const files = [
+        ['mimetype', 'application/vnd.oasis.opendocument.text'],
+        ['content.xml', `<?xml version="1.0" encoding="UTF-8"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2"><office:body><office:text>${content}</office:text></office:body></office:document-content>`],
+        ['styles.xml', `<?xml version="1.0" encoding="UTF-8"?><office:document-styles xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" office:version="1.2"><office:styles/></office:document-styles>`],
+        ['META-INF/manifest.xml', `<?xml version="1.0" encoding="UTF-8"?><manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2"><manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/><manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/><manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/></manifest:manifest>`]
+      ];
+      const encoder = new TextEncoder();
+      const crcTable = Array.from({length: 256}, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+      const crc32 = (bytes) => { let c = 0xffffffff; for (const b of bytes) c = crcTable[(c ^ b) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+      const chunks = [], central = [];
+      let offset = 0;
+      const put16 = (view, at, n) => view.setUint16(at, n, true);
+      const put32 = (view, at, n) => view.setUint32(at, n, true);
+      files.forEach(([name, data]) => {
+        const nameBytes = encoder.encode(name), bytes = encoder.encode(data), crc = crc32(bytes);
+        const local = new Uint8Array(30 + nameBytes.length + bytes.length), lv = new DataView(local.buffer);
+        put32(lv, 0, 0x04034b50); put16(lv, 4, 20); put16(lv, 6, 0); put16(lv, 8, 0); put32(lv, 14, crc); put32(lv, 18, bytes.length); put32(lv, 22, bytes.length); put16(lv, 26, nameBytes.length);
+        local.set(nameBytes, 30); local.set(bytes, 30 + nameBytes.length); chunks.push(local);
+        const entry = new Uint8Array(46 + nameBytes.length), ev = new DataView(entry.buffer);
+        put32(ev, 0, 0x02014b50); put16(ev, 4, 20); put16(ev, 6, 20); put16(ev, 10, 0); put16(ev, 12, 0); put32(ev, 16, crc); put32(ev, 20, bytes.length); put32(ev, 24, bytes.length); put16(ev, 28, nameBytes.length); put32(ev, 42, offset);
+        entry.set(nameBytes, 46); central.push(entry); offset += local.length;
+      });
+      const centralSize = central.reduce((sum, item) => sum + item.length, 0), end = new Uint8Array(22), ev = new DataView(end.buffer);
+      put32(ev, 0, 0x06054b50); put16(ev, 8, files.length); put16(ev, 10, files.length); put32(ev, 12, centralSize); put32(ev, 16, offset);
+      const blob = new Blob([...chunks, ...central, end], {type: 'application/vnd.oasis.opendocument.text'});
+      const link = document.createElement('a'); link.href = URL.createObjectURL(blob); link.download = 'oats_recipe.odt'; link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    };
+    document.querySelectorAll('.recipe-download').forEach((button) => button.addEventListener('click', downloadRecipe));
+
     // Load theme on startup. 
     // Also add listener to theme toggle button TODO not working
     const themeToggle = document.querySelector('[data-js="theme-toggle"]');  // theme toggle button

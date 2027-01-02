@@ -192,6 +192,27 @@ h1 {
   flex: 0 0 auto;
   border-radius: 8px;
 }
+.recipe-download {
+  padding: 10px 12px;
+  border: 1px solid var(--nav-border);
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--nav-link-bg);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.recipe-download:hover,
+.recipe-download:focus-visible {
+  border-color: #93c5fd;
+  background: var(--nav-link-hover-bg);
+}
+.desktop-recipe-download {
+  margin-top: auto;
+}
+.mobile-nav-links .recipe-download {
+  display: none;
+}
 /* hidden by default */
 .mobile-nav {
   display: none;
@@ -340,9 +361,15 @@ ul li {
   .mobile-nav {
     display: block;
   }
+  .desktop-recipe-download {
+    display: none;
+  }
   .mobile-nav-links a {
     padding: 10px 12px;
     text-align: left;
+  }
+  .mobile-nav[open] .mobile-nav-links .recipe-download {
+    display: block;
   }
 }
 /* For responsive images that stretch to fit any screen. */
