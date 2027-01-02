@@ -13,12 +13,16 @@
       <a href="../index.html">Ben's Blog</a>
       <a href="#ubuntu">Ubuntu</a>
       <a href="#packages">Packages</a>
+      <a href="#disk">Disk</a>
+      <a href="#machines">Machines</a>
       <details class="mobile-nav">
         <summary>Navigation</summary>
         <div class="mobile-nav-links">
           <a href="../index.html">Ben's Blog</a>
           <a href="#ubuntu">Ubuntu</a>
           <a href="#packages">Packages</a>
+          <a href="#disk">Disk</a>
+          <a href="#machines">Machines</a>
         </div>
       </details>
     </nav>
@@ -28,8 +32,8 @@
         <h2>Ubuntu</h2>
         <p>
           <strong>Heads up</strong>:
-          This article is not intended to be a comprehensive Ubuntu guide. It's more of a journal of my experiences
-          and lessons learned using Ubuntu.
+          This article is not intended to be a comprehensive Ubuntu guide.
+          It's more of a journal of my experiences and lessons learned using Ubuntu, plus helpful commands.
         </p>
         <p>
           Ubuntu is the most popular Linux distribution. It's a Debian-based distro. Source:
@@ -40,8 +44,9 @@
         <img src="../img/tech/linux_distro_timeline.png">
 
         <p>
-          I bought an Ubuntu laptop prior to college because I thought all SWEs used Linux. In hindsight, I
-          could have simply bought a Windows laptop and installed Ubuntu on my own, as a VM, USB boot, etc.
+          I bought an Ubuntu laptop prior to college because I thought all SWEs used Linux.
+          In hindsight, I could have simply bought a Windows laptop and installed Ubuntu on my own, as a VM, 
+          USB boot, etc.
           That would have been the more economical option. 
         </p>
         <p>
@@ -81,13 +86,51 @@
 
           <li>
             <code>flatpak</code>: Linux-agnostic package manager. More advanced. Must be installed from
-            <code>apt</code>. <a href="https://itsfoss.com/flatpak-ubuntu/">Info</a>
+            <code>apt</code>. Source: <a href="https://itsfoss.com/flatpak-ubuntu/">It's FOSS</a>
           </li>
 
           <li>
             <code>*.AppImage</code>: Linux-agnostic file extension. Executables. Tries to be like Windows.
           </li>
         </ul>
+      </section>
+
+      <section id="disk" class="section-card">
+        <h2>Disk Management</h2>
+
+        <ul>
+          <li>
+            <code>du -h --max-depth=1</code>: Inspect disk usage of current directory's children.
+          </li>
+
+          <li>
+            <code>baobab</code>: Disk usage GUI.
+          </li>
+        </ul>
+      </section>
+
+      <section id="machines" class="section-card">
+        <h2>Machines</h2>
+        <p>This section is highly specific to my setup.</p>
+
+        <h3>macOS</h3>
+        <p>
+          While developing my project Lift Log, I installed a macOS VM.
+          Source: <a href="https://www.makeuseof.com/macos-ubuntu-linux-virtual-machine/">Mwiza Kumwenda</a>
+          To launch the VM:  
+          <ol>
+            <li><code>~/KVM/macOS/basic.sh</code></li>
+            <li><strong>IMPORTANT</strong>: on the boot screen, select the fourth option (Boot macOS from MainDisk)!</li>
+          </ol>
+        </p>
+
+        <h3>Windows</h3>
+        <p>
+          I acquired a free Windows machine from work one day.
+          I installed Windows 11 using Ventoy. Source: 
+          <a href="https://www.youtube.com/watch?v=z1FyoCswwAc">Techno Tim</a>
+          I like to remote into it using Remmina.
+        </p>
       </section>
     </main>
   </div>
